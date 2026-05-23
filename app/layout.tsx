@@ -11,23 +11,13 @@ const sora = Sora({ subsets: ["latin"], variable: '--font-accent' });
 export const metadata: Metadata = {
   title: 'Restorative Psych Wellness Center',
   description: 'Comprehensive psychiatric and addiction recovery services with compassionate, evidence-based care',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/logo-01.png',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/logo-01.png',
   },
 }
 

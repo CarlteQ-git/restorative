@@ -1,12 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Award, MapPin, Phone, Mail } from 'lucide-react'
+import Image from 'next/image'
+import { MapPin, Phone, Mail } from 'lucide-react'
 
 const team = [
   {
     name: 'Dr. Joseph Kimani',
     title: 'DNP, PMHNP-BC, Founder & CEO',
+    image: '/images/kimani.png',
     specialties: ['Family Psychiatry', 'Addiction Treatment', 'Psychiatric Nurse Practitioner'],
     description:
       'With extensive experience across all age groups and expertise in opioid addiction treatment, Dr. Kimani brings compassionate, evidence-based care to every patient.',
@@ -15,6 +17,7 @@ const team = [
   {
     name: 'Dr. Mary Ndungu',
     title: 'MSN, APRN, PMHNP-BC, DNP · CEO AZ Office',
+    image: '/images/mary.png',
     specialties: ['Psychiatric Mental Health', 'Patient-Focused Care', 'Psychotherapy'],
     description:
       'With 10+ years of inpatient and outpatient experience, Dr. Ndungu is dedicated to combating mental health stigma and providing holistic wellness.',
@@ -81,28 +84,33 @@ export function TeamSection() {
               whileHover={{ y: -4 }}
               className="group p-6 bg-background dark:bg-card rounded-xl border border-border hover:border-primary/40 transition-all hover:shadow-md hover:shadow-primary/8"
             >
-              {/* Icon */}
-              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
-                <Award className="text-primary" size={20} />
+              {/* Photo */}
+              <div className="w-24 h-24 relative rounded-full overflow-hidden mb-4 mx-auto">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  className="object-cover"
+                />
               </div>
 
               {/* Name & Title */}
-              <h3 className="text-base font-bold font-heading text-foreground mb-1">
+              <h3 className="text-base font-bold font-heading text-foreground mb-1 text-center">
                 {member.name}
               </h3>
-              <p className="text-xs text-primary font-medium mb-3">
+              <p className="text-xs text-primary font-medium mb-3 text-center">
                 {member.title}
               </p>
 
               {/* Description */}
-              <p className="text-xs text-foreground/60 leading-relaxed mb-4">
+              <p className="text-xs text-foreground/60 leading-relaxed mb-4 text-center">
                 {member.description}
               </p>
 
               {/* Specialties */}
               <div className="mb-4">
                 <p className="text-xs font-semibold text-foreground mb-2">Specialties</p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 justify-center">
                   {member.specialties.map((specialty, idx) => (
                     <span
                       key={idx}
@@ -115,7 +123,7 @@ export function TeamSection() {
               </div>
 
               {/* Location */}
-              <div className="flex items-center gap-1.5 text-foreground/50 text-xs">
+              <div className="flex items-center gap-1.5 text-foreground/50 text-xs justify-center">
                 <MapPin size={13} className="text-primary" />
                 {member.location}
               </div>
